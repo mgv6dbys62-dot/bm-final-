@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broadcast Management — Final Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0e1520;
+    --surface2: #131c2b;
+    --border: #1e2d42;
+    --accent: #3b82f6;
+    --accent2: #f59e0b;
+    --accent3: #10b981;
+    --accent4: #a78bfa;
+    --accent5: #f43f5e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --soft: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, #0e1a2e 0%, #0e1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .header-icon { font-size: 28px; }
+  .header-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+  .header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .tabs {
+    display: flex; overflow-x: auto; background: var(--surface);
+    border-bottom: 1px solid var(--border); gap: 2px; padding: 0 8px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 12px 16px; font-size: 12px; font-weight: 600; cursor: pointer;
+    white-space: nowrap; border-bottom: 2px solid transparent;
+    color: var(--muted); transition: all 0.2s; letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .page { display: none; padding: 24px; max-width: 1000px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* Section headers */
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px; color: var(--muted);
+    margin: 28px 0 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* Definition blocks */
+  .def {
+    background: var(--surface2); border-left: 3px solid var(--accent4);
+    border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 8px 0;
+  }
+  .def .term { font-weight: 700; color: var(--accent4); font-size: 13px; margin-bottom: 5px; }
+  .def .meaning { font-size: 13px; color: var(--soft); line-height: 1.65; }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 20px; margin: 8px 0;
+  }
+  .card-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; margin-bottom: 10px;
+  }
+
+  /* Lists */
+  ul.bullets { padding-left: 18px; }
+  ul.bullets li { font-size: 13px; line-height: 1.7; color: var(--soft); margin-bottom: 5px; }
+  ul.bullets li strong { color: var(--text); }
+
+  ol.numbered { padding-left: 18px; }
+  ol.numbered li { font-size: 13px; line-height: 1.7; color: var(--soft); margin-bottom: 6px; }
+  ol.numbered li strong { color: var(--text); }
+
+  .alpha-list { list-style: none; padding: 0; }
+  .alpha-list li { display: flex; gap: 10px; font-size: 13px; color: var(--soft); margin-bottom: 6px; line-height: 1.65; }
+  .alpha-list li .letter { font-weight: 700; color: var(--accent); min-width: 20px; }
+  .alpha-list li strong { color: var(--text); }
+
+  /* Callouts */
+  .callout {
+    border-radius: 8px; padding: 13px 16px; margin: 10px 0; font-size: 13px; line-height: 1.65;
+  }
+  .callout.green { background: rgba(16,185,129,0.1); border-left: 3px solid var(--accent3); color: #6ee7b7; }
+  .callout.amber { background: rgba(245,158,11,0.1); border-left: 3px solid var(--accent2); color: #fcd34d; }
+  .callout.red { background: rgba(244,63,94,0.1); border-left: 3px solid var(--accent5); color: #fda4af; }
+  .callout.blue { background: rgba(59,130,246,0.1); border-left: 3px solid var(--accent); color: #93c5fd; }
+
+  /* Two-col comparison */
+  .compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;
+  }
+  .compare-col {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .compare-col h4 { font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Exam question cards */
+  .exam-card {
+    background: var(--surface); border: 1px solid #2d3f5a;
+    border-radius: 10px; padding: 0; margin: 10px 0; overflow: hidden;
+  }
+  .exam-q-head {
+    background: rgba(59,130,246,0.12); padding: 12px 18px;
+    font-size: 13px; font-weight: 600; color: #93c5fd;
+    border-bottom: 1px solid var(--border);
+  }
+  .exam-q-body { padding: 14px 18px; font-size: 13px; color: var(--soft); line-height: 1.7; }
+  .exam-q-body strong { color: var(--text); }
+
+  /* Key list — numbered with colored numbers */
+  .key-list { list-style: none; padding: 0; }
+  .key-list li {
+    display: flex; gap: 12px; padding: 9px 0;
+    border-bottom: 1px solid var(--border); font-size: 13px; color: var(--soft); line-height: 1.6;
+  }
+  .key-list li:last-child { border-bottom: none; }
+  .key-list li .num { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--accent2); min-width: 22px; }
+  .key-list li strong { color: var(--text); }
+
+  /* Tags */
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin: 3px; }
+  .tag-blue { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+  .tag-green { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+  .tag-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .tag-purple { background: rgba(167,139,250,0.15); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.3); }
+  .tag-red { background: rgba(244,63,94,0.15); color: #fda4af; border: 1px solid rgba(244,63,94,0.3); }
+
+  /* Grid 3 */
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0; }
+
+  @media(max-width:640px) {
+    .compare, .grid3 { grid-template-columns: 1fr; }
+    .page { padding: 14px; }
+    header { padding: 14px 16px; }
+    .header-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">📡</div>
+  <div>
+    <div class="header-title">Broadcast Management — Final Exam</div>
+    <div class="header-sub">7 questions · solve 5 · all chapters covered · focus on definitions, lists & bullet points</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('ch1',this)">Ch1 · De-Regulation</div>
+  <div class="tab" onclick="show('ch2',this)">Ch2 · Ratings</div>
+  <div class="tab" onclick="show('ch3',this)">Ch3 · Stations & Structure</div>
+  <div class="tab" onclick="show('ch4',this)">Ch4 · Programming</div>
+  <div class="tab" onclick="show('ch5',this)">Ch5 · Managing People</div>
+  <div class="tab" onclick="show('ch6',this)">Ch6 · Ownership & Moguls</div>
+  <div class="tab" onclick="show('exam',this)">⚡ Exam Bullets</div>
+</div>
+
+<!-- ===== CHAPTER 1 ===== -->
+<div id="ch1" class="page active">
+
+  <div class="section-title">Key Definitions</div>
+
+  <div class="def">
+    <div class="term">De-regulation (General)</div>
+    <div class="meaning">The removal of laws and restrictions that previously placed control over business and industry.</div>
+  </div>
+  <div class="def">
+    <div class="term">De-regulation (Broadcasting)</div>
+    <div class="meaning">The removal of the government's monopoly over broadcasting and the opening of the industry to private business companies.</div>
+  </div>
+  <div class="def">
+    <div class="term">Public Trustee</div>
+    <div class="meaning">The idea that broadcasters have a responsibility to serve the public interest. By 1987, all references to broadcasting as a "public trustee" were removed after de-regulation.</div>
+  </div>
+  <div class="def">
+    <div class="term">Rip and Read</div>
+    <div class="meaning">When a station grabs (rips) headlines from a wire service and has an announcer read them — no original journalism involved. This became common after de-regulation reduced news departments.</div>
+  </div>
+  <div class="def">
+    <div class="term">Duopoly</div>
+    <div class="meaning">Ownership of two or more broadcast stations in the same area by one company.</div>
+  </div>
+  <div class="def">
+    <div class="term">Media Concentration</div>
+    <div class="meaning">When all media ends up in the hands of very few companies as a result of de-regulation allowing mergers and multiple ownership.</div>
+  </div>
+
+  <div class="section-title">De-Regulation Timeline</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>De-regulation started in the <strong>USA in 1981</strong> when the <strong>Senate Commerce Committee</strong> approved a policy to end monopoly through de-regulation.</li>
+      <li>Before this, broadcasters were forced to include <strong>news and current affairs</strong> to ensure the public's interest was served.</li>
+      <li>After de-regulation, this requirement was <strong>removed</strong>.</li>
+      <li>By <strong>1987</strong>, all references to broadcasting as a <strong>"public trustee"</strong> were removed.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Broadcasting Before De-Regulation — 3 Rules</div>
+  <div class="card">
+    <ul class="key-list">
+      <li><span class="num">1</span><span>All broadcasting stations were expected to serve public need by providing <strong>news and current affairs</strong>.</span></li>
+      <li><span class="num">2</span><span>Broadcast organizations were <strong>NOT permitted to merge</strong> — this would undermine diversity.</span></li>
+      <li><span class="num">3</span><span>Broadcasters were <strong>NOT permitted to own both radio and television</strong> at the same time — this would undermine competition and diversity.</span></li>
+    </ul>
+    <div class="callout amber" style="margin-top:12px;">This regulation made it impossible for the three biggest US networks — <strong>NBC, CBS and ABC</strong> — to grow. Soon after de-regulation, they expanded and bought cable and radio stations.</div>
+  </div>
+
+  <div class="section-title">After De-Regulation — 4 Changes (A–D)</div>
+  <div class="card">
+    <ul class="alpha-list">
+      <li><span class="letter">A</span><span><strong>Multiple ownership</strong> of news media by broadcasters.</span></li>
+      <li><span class="letter">B</span><span><strong>Duopoly</strong> — ownership of two or more broadcast stations in the same area.</span></li>
+      <li><span class="letter">C</span><span>One company becoming the <strong>dominant broadcaster</strong> in a region.</span></li>
+      <li><span class="letter">D</span><span><strong>Media concentration</strong> — all media ends up in the hands of very few companies.</span></li>
+    </ul>
+  </div>
+
+  <div class="section-title">Concerns with De-Regulation — 3 Points</div>
+  <div class="card">
+    <ul class="key-list">
+      <li><span class="num">1</span><span>The concern has to do with <strong>ethics</strong>.</span></li>
+      <li><span class="num">2</span><span>The airwaves used for broadcasting are a <strong>natural public resource</strong>.</span></li>
+      <li><span class="num">3</span><span>It is seen as unfair that what belongs to the <strong>public</strong> will now benefit <strong>private companies</strong>.</span></li>
+    </ul>
+  </div>
+
+  <div class="section-title">What Happened After De-Regulation?</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>News departments of radio stations <strong>suffered</strong> — staff were reduced, original reporting became impossible.</li>
+      <li>Today, many radio stations <strong>don't have news departments</strong>.</li>
+      <li>Instead they broadcast headlines, weather and traffic — called <strong>"Rip and Read"</strong>.</li>
+      <li>The public's right to be informed is <strong>replaced by the search for profit</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 2 ===== -->
+<div id="ch2" class="page">
+
+  <div class="section-title">Key Definitions</div>
+
+  <div class="def">
+    <div class="term">Ratings / Audience Measurement</div>
+    <div class="meaning">The method used by broadcasters to measure their performance. Both broadcast managers and advertisers use this information.</div>
+  </div>
+  <div class="def">
+    <div class="term">Reithian Principle (John Reith — BBC founder)</div>
+    <div class="meaning">Broadcasting should be a social service — to Educate, Inform, and Entertain. It must NOT be related to the search for profit.</div>
+  </div>
+  <div class="def">
+    <div class="term">PSB — Public Service Broadcasting</div>
+    <div class="meaning">Broadcasting whose concern is quality programming based on the Reithian principle — serving the public, not profit.</div>
+  </div>
+  <div class="def">
+    <div class="term">A.C. Nielsen Audiometer</div>
+    <div class="meaning">An electronic device that measures whether a set is ON — but NOT if anyone is actually watching or paying attention.</div>
+  </div>
+  <div class="def">
+    <div class="term">People Meter (introduced 1988)</div>
+    <div class="meaning">A device introduced in 1988 that features a heat sensor which registers bodies within viewing distance — more accurate than the audiometer.</div>
+  </div>
+  <div class="def">
+    <div class="term">Quantitative Measurement</div>
+    <div class="meaning">Provides information about the audience in numbers — how many are watching, age/gender breakdown, economic and educational status. Key word: HOW MANY.</div>
+  </div>
+  <div class="def">
+    <div class="term">Qualitative Measurement</div>
+    <div class="meaning">More difficult to obtain. Provides information about the audience's attitudes and opinions towards the program and advertised products. Key word: WHAT DO THEY THINK.</div>
+  </div>
+
+  <div class="section-title">Why Ratings Are Used — PSB vs Commercial</div>
+  <div class="compare">
+    <div class="compare-col">
+      <h4 style="color:var(--accent3);">PSB uses ratings to:</h4>
+      <ul class="bullets">
+        <li>Improve program offerings</li>
+        <li>Better serve the public</li>
+        <li>Measure quality — not profit</li>
+      </ul>
+    </div>
+    <div class="compare-col">
+      <h4 style="color:var(--accent2);">Commercial broadcaster uses ratings to:</h4>
+      <ul class="alpha-list">
+        <li><span class="letter">A</span><span>Know audience size and demographic for strategic commercial reasons</span></li>
+        <li><span class="letter">B</span><span>Know how much to charge advertisers (how much to sell the audience)</span></li>
+        <li><span class="letter">C</span><span>Address competition issues</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">How Stations Get Ratings Information</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>By employing an <strong>in-house research team</strong>, OR</li>
+      <li>By hiring an <strong>independent research firm</strong>.</li>
+      <li>Local stations usually depend on <strong>Nielsen ratings</strong> for quantitative data.</li>
+      <li>Qualitative research is expensive → stations often use <strong>in-house researchers</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Measurement Methods — History</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Old method: <strong>electronic devices attached to radio/TV sets</strong>.</li>
+      <li>Also used: surveys by <strong>telephone</strong> or by <strong>diary</strong>.</li>
+      <li><strong>A.C. Nielsen audiometers</strong> — measure whether a set is ON, but NOT if anyone is watching.</li>
+      <li>In <strong>1988</strong>, the <strong>People Meter</strong> was introduced — has a <strong>heat sensor</strong> that registers bodies within viewing distance.</li>
+      <li>Important: <strong>Interpretation of research</strong> is the key to its value — different evaluators can arrive at different interpretations.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Key Questions Broadcast Managers Ask (A–K)</div>
+  <div class="card">
+    <ul class="alpha-list">
+      <li><span class="letter">A</span><span>Stations and channels received per TV household and their percentage share</span></li>
+      <li><span class="letter">B</span><span>Total persons in household</span></li>
+      <li><span class="letter">C</span><span>TV or radio ownership in household</span></li>
+      <li><span class="letter">D</span><span>Percentage of household using TV</span></li>
+      <li><span class="letter">E</span><span>Average hours of household usage of radio or TV</span></li>
+      <li><span class="letter">F</span><span>Average hours of use per week</span></li>
+      <li><span class="letter">G</span><span>Weekly viewing/listening activity for women, children, men, teens, etc.</span></li>
+      <li><span class="letter">H</span><span>Audience composition by selected program type</span></li>
+      <li><span class="letter">I</span><span>DVD/VCR activity in the home</span></li>
+      <li><span class="letter">J</span><span>Prime time DVD/VCR activity</span></li>
+      <li><span class="letter">K</span><span>Top ranked most preferred programs</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 3 ===== -->
+<div id="ch3" class="page">
+
+  <div class="section-title">Key Principle</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Every broadcast organization has a <strong>management structure</strong>.</li>
+      <li>The nature and function of this structure <strong>differs from one organization to another</strong>.</li>
+      <li>A manager's role depends on: <strong>size, geographical reach, and status</strong> (independent or affiliated).</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Types of Stations — PSB vs Commercial</div>
+  <div class="compare">
+    <div class="compare-col">
+      <h4 style="color:var(--accent3);">PSB (Public Service Broadcasting)</h4>
+      <ul class="bullets">
+        <li>Government funded, OR receives substantial funding from government, OR funded by <strong>license fee</strong></li>
+        <li>PSB organizations are <strong>on the decline</strong></li>
+        <li>Based on the <strong>Reithian principle</strong></li>
+      </ul>
+    </div>
+    <div class="compare-col">
+      <h4 style="color:var(--accent2);">Private / Commercial Broadcasting</h4>
+      <ul class="bullets">
+        <li>Privately owned and operated</li>
+        <li>Free from direct political influence</li>
+        <li>Allows diverse range of viewpoints</li>
+        <li><strong>Proliferation since 1990s</strong></li>
+        <li>Funded by advertising revenue</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">Three Types of Private Stations</div>
+
+  <div class="def">
+    <div class="term">O&amp;O — Owned &amp; Operated</div>
+    <div class="meaning">A station fully owned AND operated by a large national network. The network provides staff, pays them, and runs the station completely.</div>
+  </div>
+
+  <div class="section-title">4 Purposes of O&amp;O Stations (A–D)</div>
+  <div class="card">
+    <ul class="alpha-list">
+      <li><span class="letter">A</span><span>Gives the network <strong>full presence in major markets</strong> (main cities).</span></li>
+      <li><span class="letter">B</span><span><strong>Training platform</strong> for people with managerial potential.</span></li>
+      <li><span class="letter">C</span><span><strong>Generate local income</strong> for the network by being competitive in terrain they know well.</span></li>
+      <li><span class="letter">D</span><span><strong>Pre-testing platform</strong> for writing, production skills, and programs before they go national.</span></li>
+    </ul>
+  </div>
+
+  <div class="def">
+    <div class="term">Member Affiliate</div>
+    <div class="meaning">A local station that is NOT owned by the network but has a cooperation agreement to broadcast some of the network's programs. US law allows a company to own maximum 12 stations, so for additional reach they use affiliates.</div>
+  </div>
+  <div class="card">
+    <div class="card-label" style="color:var(--accent3);">Benefits of affiliation</div>
+    <ul class="bullets">
+      <li>Network gets <strong>visibility in local markets</strong> around the country.</li>
+      <li>Local audiences get to watch <strong>national programs</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="def">
+    <div class="term">Independent Station</div>
+    <div class="meaning">Neither O&amp;O nor affiliate of any particular network. Has full flexibility in programming with no corporate rules to follow.</div>
+  </div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Can affiliate with <strong>any network</strong> and <strong>shift affiliation anytime</strong>.</li>
+      <li>Does <strong>NOT</strong> follow corporate decisions from networks.</li>
+      <li>Has <strong>flexibility</strong> in experimenting with own programs in ways O&amp;O or affiliates cannot.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Structure of TV Stations — 3 Factors</div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="card-label" style="color:var(--accent);">A. Size</div>
+      <ul class="bullets">
+        <li>Depends on <strong>economic resources</strong> and overhead costs.</li>
+        <li>Staff sizes have generally reduced due to <strong>digitization</strong> and <strong>fragmentation</strong>.</li>
+        <li>Small staff = good learning place — you get to perform different tasks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--accent2);">B. Power</div>
+      <ul class="bullets">
+        <li><strong>VHF</strong> (Very High Frequency): 30–300 MHz — needs tall antenna, level terrain. Longer waves = more staff needed.</li>
+        <li><strong>UHF</strong> (Ultra High Frequency): 300 MHz–3 GHz — shorter waves, simpler setup, less staff.</li>
+        <li>Frequency determines what staff the station employs.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--accent3);">C. Market</div>
+      <ul class="bullets">
+        <li>Since broadcasting became commercial, audiences are seen as <strong>markets</strong>.</li>
+        <li>Three types measured by <strong>A.C. Nielsen and Arbitron</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue">Size, power and market are <strong>closely connected</strong> and together they influence the internal management structure of a TV station.</div>
+
+  <div class="section-title">Three Types of Markets (A.C. Nielsen &amp; Arbitron)</div>
+  <div class="card">
+    <ul class="alpha-list">
+      <li><span class="letter">A</span><span><strong>Home Market</strong> — customers drawn only from the station's city of coverage.</span></li>
+      <li><span class="letter">B</span><span><strong>Metro Market</strong> — customers drawn from the metropolitan area surrounding the city.</span></li>
+      <li><span class="letter">C</span><span><strong>Designated Market Area (DMA) / Dominant Interest Market</strong> — customers drawn from the entire area of reach of broadcast signals, even in other cities.</span></li>
+    </ul>
+  </div>
+
+  <div class="section-title">Career in Management</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>All commercial stations aim to attract larger audiences and make profit through advertisements.</li>
+      <li>They also want to <strong>minimize cost</strong>.</li>
+      <li>Bigger networks have bigger markets and wider reach.</li>
+      <li>As a <strong>new employee</strong>, you could benefit more from <strong>affiliates or O&amp;O</strong> — better opportunity to practice skills.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 4 ===== -->
+<div id="ch4" class="page">
+
+  <div class="section-title">Importance of Programming</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Programming is the <strong>most important aspect of broadcasting</strong>.</li>
+      <li>Every broadcaster exists to <strong>deliver programs to the audience</strong>.</li>
+      <li>Whether commercial or PSB, audiences are the target of every broadcaster.</li>
+      <li>A great program attracts the right kind of audience.</li>
+      <li>The broadcaster delivers programs to the audience → delivers the <strong>audience to the advertiser</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Key Definitions</div>
+  <div class="def">
+    <div class="term">Program Schedule</div>
+    <div class="meaning">Organizing what program comes at what time. The senior program manager wants a schedule that attracts big audience numbers — for commercial broadcasters these numbers translate to advert revenue.</div>
+  </div>
+  <div class="def">
+    <div class="term">Output Branding</div>
+    <div class="meaning">The use of logo and repeated station identification to ensure the audience always knows what station they are watching or listening to.</div>
+  </div>
+  <div class="def">
+    <div class="term">Trail Material</div>
+    <div class="meaning">Announcements used to remind the audience what other programs are lined up — keeps viewers from switching channels.</div>
+  </div>
+  <div class="def">
+    <div class="term">Channel Identity</div>
+    <div class="meaning">The program manager ensures the audience is never in doubt about what station they are watching. Achieved through output branding and trail material.</div>
+  </div>
+  <div class="def">
+    <div class="term">Channel Expansion</div>
+    <div class="meaning">The new solution in program scheduling — while one channel is dedicated to longer programs, the main mixed channel can use prime time more appropriately.</div>
+  </div>
+
+  <div class="section-title">Program Schedule Rules</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>In some countries, program managers are <strong>required by law</strong> to include some percentage of public service programs.</li>
+      <li>Many organizations use <strong>mixed programming</strong> — combines entertainment with education and information.</li>
+      <li>Commercial trend: <strong>specialist/niche channels</strong> (sports, fashion, cookery, cartoons, movies) — usually by <strong>subscription</strong>.</li>
+      <li>Stations with mixed programming are largely <strong>free-to-air</strong> (funded by ads, not subscriptions).</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Scheduling and Prime Time</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>To schedule programs requires information from <strong>audience surveys</strong>.</li>
+      <li>The manager needs to determine when <strong>prime broadcast time</strong> is in the area.</li>
+      <li>In many countries, <strong>primetime = the period before and after the news</strong>.</li>
+      <li>The <strong>news is the bait</strong> for program scheduling.</li>
+      <li>In some countries there are <strong>two news times</strong>: early evening and late evening.</li>
+      <li>The duration of the early evening news determines how much prime time remains for entertainment.</li>
+      <li>Prime time content: <strong>soap operas, quizzes, and light entertainment</strong> for a general audience.</li>
+      <li><strong>Channel expansion</strong> is now the new solution in program scheduling.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Typical Skeleton Schedule (A–F)</div>
+  <div class="card">
+    <ul class="alpha-list">
+      <li><span class="letter">A</span><span>Day time program</span></li>
+      <li><span class="letter">B</span><span>Children's program</span></li>
+      <li><span class="letter">C</span><span>Early evening news</span></li>
+      <li><span class="letter">D</span><span>Family viewing</span></li>
+      <li><span class="letter">E</span><span>Mid/Late evening news</span></li>
+      <li><span class="letter">F</span><span>Adult viewing</span></li>
+    </ul>
+    <div class="callout green" style="margin-top:12px;">Pattern: Day → Kids → News → Family → News → Adults. Follows the flow of people's daily lives.</div>
+  </div>
+
+  <div class="section-title">Channel Identity</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>The program manager must ensure the audience knows what station they are watching/listening to.</li>
+      <li><strong>Logo and repeated station identification</strong> are necessary — this is called <strong>output branding</strong>.</li>
+      <li><strong>Trail material</strong> is used to remind the audience what other programs are lined up.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 5 ===== -->
+<div id="ch5" class="page">
+
+  <div class="section-title">Importance of People in Broadcast Organizations</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Media production is a <strong>daily activity</strong>.</li>
+      <li>People are involved in the process of <strong>creating the content</strong>.</li>
+      <li>Media production depends on the <strong>performance of people</strong>.</li>
+      <li>Digitization involved a better quality in the process of managing the content.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Key Definitions</div>
+  <div class="def">
+    <div class="term">Creators</div>
+    <div class="meaning">People who create original content. Not everyone in media can be a creator. They build their name through the value of the content they produce.</div>
+  </div>
+  <div class="def">
+    <div class="term">Transformers</div>
+    <div class="meaning">The majority of people in media. They transform content generated by creators into revenue. HR and PR are also transformers.</div>
+  </div>
+
+  <div class="section-title">Two Types of Media Workers — Compared</div>
+  <div class="compare">
+    <div class="compare-col">
+      <h4 style="color:var(--accent);">Creators</h4>
+      <ul class="bullets">
+        <li>Create original content</li>
+        <li>Not everyone can be one</li>
+        <li>Build their name through content they produce</li>
+        <li>Strongly motivated by the <strong>value of the content</strong></li>
+      </ul>
+    </div>
+    <div class="compare-col">
+      <h4 style="color:var(--accent2);">Transformers</h4>
+      <ul class="bullets">
+        <li>The <strong>majority</strong> of media workers</li>
+        <li>Transform content into revenue</li>
+        <li>HR and PR are transformers too</li>
+        <li>Manage the business side of content</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">Broadcaster / Program Manager Tasks (2 Tasks)</div>
+  <div class="card">
+    <ul class="key-list">
+      <li><span class="num">1</span><span><strong>Discover</strong> suitable content with high chances of success.</span></li>
+      <li><span class="num">2</span><span><strong>Develop</strong> the program to maintain the success.</span></li>
+    </ul>
+  </div>
+
+  <div class="section-title">Problems in People Management for Creators &amp; Transformers</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Companies hire creative talent but are <strong>weak in developing this talent</strong>.</li>
+      <li>There are <strong>no plans for progression</strong> within the organization.</li>
+      <li><strong>No mentoring system</strong> — however it is very necessary.</li>
+      <li>Some broadcasters are not clear about <strong>tasks and responsibilities</strong> of each employee, and how the organization will measure success.</li>
+      <li><strong>Feedback</strong> is not aligned with performance criteria.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">How to Attract, Motivate and Develop Talents</div>
+  <div class="card">
+    <ul class="bullets">
+      <li><strong>Developing talents internally</strong> — BBC develops talents internally. Most people want to work there for this reason.</li>
+      <li><strong>Buying established talents</strong> — e.g., CNN will buy a talented content creator from CBS.</li>
+    </ul>
+  </div>
+  <div class="callout amber">Good management of content creators will make them do their best to improve the content. Most organizations have <strong>no plans</strong> to attract or motivate talented content creators.</div>
+
+  <div class="section-title">Three Factors to Motivate Content Creators</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-label" style="color:var(--accent3);">1. Environmental Factors</div>
+      <p style="font-size:13px; color:var(--soft); line-height:1.65;">Success opportunities provided by the organization and its <strong style="color:var(--text);">brand name</strong>. Including the <strong style="color:var(--text);">budget</strong> they receive to produce their content.</p>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--accent2);">2. Rewards</div>
+      <p style="font-size:13px; color:var(--soft); line-height:1.65;"><strong style="color:var(--text);">Good pay and recognition</strong> are important. Content creators need an opportunity to create their content and get the recognition they deserve.</p>
+    </div>
+    <div class="card">
+      <div class="card-label" style="color:var(--accent4);">3. Leadership</div>
+      <p style="font-size:13px; color:var(--soft); line-height:1.65;"><strong style="color:var(--text);">Hands-on</strong> style if company produces content internally. <strong style="color:var(--text);">Hands-off</strong> style if organization buys content from outside.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Fear of Interfering with Content Creators</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Creating suitable content to attract audiences is the most important task.</li>
+      <li>Managers should <strong>NOT interfere</strong> in the content — they will not be part of damaging the good content for broadcasting.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Managing the Transition to Digital</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Some broadcast organization staff are <strong>slow in applying new digital developments</strong>.</li>
+      <li>Organizations that use online correctly have developed such a process <strong>outside and separate from the main company</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">People Management in the Digital Era</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Successful broadcaster = integrate <strong>traditional offline media</strong> with <strong>new online media</strong>.</li>
+      <li>Media employees must <strong>share knowledge</strong> of how to use digital technologies.</li>
+      <li>Example: news should be updated <strong>at least hourly</strong> for the site to attract viewers.</li>
+      <li>Online advertising sales are <strong>interactively adding more</strong> revenue to the channel.</li>
+      <li>Broadcast organizations can measure <strong>website hits</strong> and market their success to advertisers.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 6 ===== -->
+<div id="ch6" class="page">
+
+  <div class="section-title">Key Definitions</div>
+  <div class="def">
+    <div class="term">Media Mogul</div>
+    <div class="meaning">A powerful individual or corporation that controls vast amounts of media outlets across multiple platforms and/or countries.</div>
+  </div>
+  <div class="def">
+    <div class="term">TNC — Transnational Corporation</div>
+    <div class="meaning">An enterprise involved with international production of goods or services, foreign investments, or income and asset management in more than one country. Example: Al Jazeera.</div>
+  </div>
+  <div class="def">
+    <div class="term">Press Barons</div>
+    <div class="meaning">Wealthy independent media owners in the 19th century who had no freedom of speech restrictions. They conveyed their own worldviews and personal agenda through their newspapers, usually to promote personal financial interests.</div>
+  </div>
+  <div class="def">
+    <div class="term">Infotainment</div>
+    <div class="meaning">A mix of information and entertainment that has replaced serious journalism. News is presented in a fun, dramatic way to keep viewers watching rather than truly informing them.</div>
+  </div>
+  <div class="def">
+    <div class="term">Homogenized Content</div>
+    <div class="meaning">Content that looks and sounds the same across different outlets because they are all controlled by the same few owners. The diversity is fake.</div>
+  </div>
+
+  <div class="section-title">Why Media Ownership Matters</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Media ownership will remain significant because of the <strong>effect of media in modern life</strong>.</li>
+      <li>The media focuses on <strong>political and cultural dimensions</strong> in modern societies.</li>
+      <li>The media gives <strong>interpretations and makes sense</strong> of unclear or ambiguous issues.</li>
+      <li>Media can <strong>promote or undermine a culture</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Media in the 19th Century</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>In the beginning of the 19th century, <strong>media ownership belonged to the state</strong>. This was not pleasing for independent media.</li>
+      <li>Independent media companies existed but there was <strong>no freedom of speech</strong> — these were called <strong>"Press Barons"</strong>.</li>
+      <li>Press Barons conveyed their <strong>worldviews (agenda)</strong> through their newspapers.</li>
+      <li>Media Barons usually promoted <strong>personal interests</strong> in making revenues through their worldviews.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Media Concentration (Modern Era)</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Today these media barons have <strong>more power</strong> than ever.</li>
+      <li>A person who owns both newspapers AND TV can use one to <strong>promote the other</strong>.</li>
+      <li>This creates <strong>more competition but LESS diversity</strong>.</li>
+      <li>The profit-seeking motive makes content focus on <strong>entertainment more than quality information</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Results of Media Concentration — 3 Key Points</div>
+  <div class="card">
+    <ul class="key-list">
+      <li><span class="num">1</span><span>Instead of <strong>information</strong> → the public gets <strong>infotainment</strong>.</span></li>
+      <li><span class="num">2</span><span>Instead of <strong>plurality of voices</strong> → we receive <strong>homogenized content</strong>.</span></li>
+      <li><span class="num">3</span><span>Instead of <strong>investigating issues</strong> → the media merely waters them down to entertain us.</span></li>
+    </ul>
+  </div>
+
+  <div class="section-title">TNCs and Market Dominance</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>The market today is dominated by TNCs — <strong>top three media moguls: AOL/Time Warner, Walt Disney, and News Corp</strong>.</li>
+      <li>Because of these moguls, <strong>many media organizations remain unheard</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== EXAM BULLETS TAB ===== -->
+<div id="exam" class="page">
+
+  <div class="callout green" style="margin-bottom:20px; font-size:13px;">These are the most likely exam questions — every list, definition, and numbered point your doctor could ask. Same wording as the slides.</div>
+
+  <!-- CH1 -->
+  <div class="section-title">Chapter 1 — De-Regulation</div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: Define de-regulation — general AND in broadcasting.</div>
+    <div class="exam-q-body">
+      <strong>General:</strong> The removal of laws and restrictions that previously placed control over business and industry.<br><br>
+      <strong>Broadcasting:</strong> The removal of the government's monopoly over broadcasting and the opening of the industry to private business companies.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What were the 3 rules before de-regulation?</div>
+    <div class="exam-q-body">
+      1. All broadcasting stations were expected to serve public need by providing <strong>news and current affairs</strong>.<br>
+      2. Broadcast organizations were <strong>NOT permitted to merge</strong> — this would undermine diversity.<br>
+      3. Broadcasters were <strong>NOT permitted to own both radio and television</strong> at the same time — this would undermine competition and diversity.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What 4 changes did de-regulation bring? (A–D)</div>
+    <div class="exam-q-body">
+      A. <strong>Multiple ownership</strong> of news media by broadcasters.<br>
+      B. <strong>Duopoly</strong> — ownership of two or more broadcast stations in the same area.<br>
+      C. One company becoming the <strong>dominant broadcaster</strong> in a region.<br>
+      D. <strong>Media concentration</strong> — all media ends up in the hands of very few companies.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 3 concerns with de-regulation?</div>
+    <div class="exam-q-body">
+      1. The concern has to do with <strong>ethics</strong>.<br>
+      2. The airwaves used for broadcasting are a <strong>natural public resource</strong>.<br>
+      3. It is seen as unfair that what belongs to the <strong>public</strong> will now benefit <strong>private companies</strong>.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What is "Rip and Read"?</div>
+    <div class="exam-q-body">
+      When a station grabs (rips) headlines from a wire service and has an announcer read them — no original journalism involved. This happened because after de-regulation, news departments suffered, staff were reduced, and original reporting became impossible.
+    </div>
+  </div>
+
+  <!-- CH2 -->
+  <div class="section-title">Chapter 2 — Ratings</div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What is the Reithian principle? Who created it?</div>
+    <div class="exam-q-body">
+      Created by <strong>John Reith</strong>, founder of the BBC. The principle states that broadcasting should be a social service — to <strong>Educate, Inform, and Entertain</strong>. It must NOT be related to the search for profit.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: How do PSB and commercial broadcasters use ratings differently?</div>
+    <div class="exam-q-body">
+      <strong>PSB</strong> uses ratings to improve program offerings and better serve the public — measuring quality, not profit.<br><br>
+      <strong>Commercial broadcaster</strong> uses ratings to: (A) know audience demographics for commercial reasons, (B) know how much to charge advertisers, and (C) address competition issues.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: Define the two types of audience measurement.</div>
+    <div class="exam-q-body">
+      <strong>Quantitative:</strong> Provides information about the audience in numbers — how many are watching, age/gender breakdown, economic/educational status. Key word: HOW MANY.<br><br>
+      <strong>Qualitative:</strong> More difficult to obtain. Provides information about the audience's attitudes and opinions towards the program and advertised products. Key word: WHAT DO THEY THINK.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What is the People Meter and when was it introduced?</div>
+    <div class="exam-q-body">
+      Introduced in <strong>1988</strong>. It features a <strong>heat sensor</strong> that registers bodies within viewing distance — more accurate than the A.C. Nielsen audiometer, which only measured whether the set was ON, not if anyone was watching.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: List the key questions broadcast managers ask (A–K).</div>
+    <div class="exam-q-body">
+      A. Stations/channels received per household and % share &nbsp;|&nbsp; B. Total persons in household &nbsp;|&nbsp; C. TV or radio ownership in household &nbsp;|&nbsp; D. Percentage of household using TV &nbsp;|&nbsp; E. Average hours of household usage of radio/TV &nbsp;|&nbsp; F. Average hours of use per week &nbsp;|&nbsp; G. Weekly viewing/listening by women, children, men, teens &nbsp;|&nbsp; H. Audience composition by program type &nbsp;|&nbsp; I. DVD/VCR activity in the home &nbsp;|&nbsp; J. Prime time DVD/VCR activity &nbsp;|&nbsp; K. Top ranked most preferred programs
+    </div>
+  </div>
+
+  <!-- CH3 -->
+  <div class="section-title">Chapter 3 — Stations &amp; Structure</div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 4 purposes of O&amp;O stations? (A–D)</div>
+    <div class="exam-q-body">
+      A. Full presence in major markets (main cities).<br>
+      B. Training platform for people with managerial potential.<br>
+      C. Generate local income by being competitive in terrain they know well.<br>
+      D. Pre-testing platform for writing, production skills, and programs before going national.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 3 types of private stations? Define each.</div>
+    <div class="exam-q-body">
+      <strong>O&amp;O (Owned &amp; Operated):</strong> Fully owned AND operated by a large national network. Network provides staff, pays them, and runs the station completely.<br><br>
+      <strong>Member Affiliate:</strong> NOT owned by the network but has a cooperation agreement to broadcast some of the network's programs.<br><br>
+      <strong>Independent:</strong> Neither O&amp;O nor affiliate. Can affiliate with any network and shift anytime. Has flexibility to experiment with own programs.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 3 factors that determine TV station structure?</div>
+    <div class="exam-q-body">
+      A. <strong>Size</strong> — depends on economic resources and overhead costs. Staff sizes reduced due to digitization and fragmentation.<br>
+      B. <strong>Power</strong> — VHF (30–300 MHz, tall antenna, more staff) vs UHF (300 MHz–3 GHz, simpler setup, less staff).<br>
+      C. <strong>Market</strong> — Home market, Metro market, or DMA. Three types measured by A.C. Nielsen and Arbitron.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 3 types of markets? (A.C. Nielsen &amp; Arbitron)</div>
+    <div class="exam-q-body">
+      A. <strong>Home Market</strong> — customers drawn only from the city of coverage.<br>
+      B. <strong>Metro Market</strong> — customers drawn from the metropolitan area surrounding the city.<br>
+      C. <strong>DMA (Designated Market Area)</strong> — customers drawn from the entire area reached by broadcast signals, even in other cities.
+    </div>
+  </div>
+
+  <!-- CH4 -->
+  <div class="section-title">Chapter 4 — Programming</div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What is a skeleton schedule? List its 6 parts (A–F).</div>
+    <div class="exam-q-body">
+      A. Day time program → B. Children's program → C. Early evening news → D. Family viewing → E. Mid/Late evening news → F. Adult viewing
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What is prime time and what is "the bait"?</div>
+    <div class="exam-q-body">
+      In many countries, <strong>primetime = the period before and after the news</strong>. The manager must determine when prime broadcast time is in the area using audience surveys.<br><br>
+      The <strong>news is the bait</strong> for program scheduling — it pulls people in, and what plays before and after it gets the biggest audience. Some countries have two news times: early and late evening.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What is output branding and trail material?</div>
+    <div class="exam-q-body">
+      <strong>Output branding:</strong> The use of logo and repeated station identification to ensure the audience always knows what station they are watching — the program manager must never leave the audience in doubt.<br><br>
+      <strong>Trail material:</strong> Used to remind the audience what other programs are lined up — keeps viewers from switching channels.
+    </div>
+  </div>
+
+  <!-- CH5 -->
+  <div class="section-title">Chapter 5 — Managing People</div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the two types of media workers? Define each.</div>
+    <div class="exam-q-body">
+      <strong>Creators:</strong> Create original content. Not everyone in media can be a creator. They build their name through the value of the content they produce.<br><br>
+      <strong>Transformers:</strong> The majority. Transform content created by creators into revenue. HR and PR are transformers too.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 2 tasks of a broadcaster/program manager?</div>
+    <div class="exam-q-body">
+      1. <strong>Discover</strong> suitable content with high chances of success.<br>
+      2. <strong>Develop</strong> the program to maintain the success.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What problems exist in people management for creators &amp; transformers?</div>
+    <div class="exam-q-body">
+      • Companies hire creative talent but are <strong>weak in developing this talent</strong>.<br>
+      • No plans for <strong>progression</strong> within the organization.<br>
+      • No <strong>mentoring system</strong> — however it is very necessary.<br>
+      • Some broadcasters are not clear about <strong>tasks and responsibilities</strong> of each employee.<br>
+      • <strong>Feedback</strong> is not aligned with performance criteria.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 3 factors to motivate content creators?</div>
+    <div class="exam-q-body">
+      1. <strong>Environmental factors</strong> — success opportunities provided by the organization and its brand name (including budget to produce content).<br>
+      2. <strong>Rewards</strong> — good pay and recognition. Creators need opportunity to create and get recognition they deserve.<br>
+      3. <strong>Leadership</strong> — hands-on style if company produces content internally; hands-off style if organization buys content from outside.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: How do organizations attract and develop talent? (2 ways)</div>
+    <div class="exam-q-body">
+      1. <strong>Developing talents internally</strong> — BBC develops their talents internally. Most people like to work there for this reason.<br>
+      2. <strong>Buying established talents</strong> — CNN will buy a talented content creator from CBS.
+    </div>
+  </div>
+
+  <!-- CH6 -->
+  <div class="section-title">Chapter 6 — Ownership &amp; Media Moguls</div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: Why does media ownership matter? (4 points)</div>
+    <div class="exam-q-body">
+      • Media ownership will remain significant because of the <strong>effect of media in modern life</strong>.<br>
+      • The media focuses on <strong>political and cultural dimensions</strong> in modern societies.<br>
+      • The media gives <strong>interpretations and makes sense</strong> of unclear or ambiguous issues.<br>
+      • Media can <strong>promote or undermine a culture</strong>.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What were Press Barons? When did they appear?</div>
+    <div class="exam-q-body">
+      In the 19th century, media ownership belonged to the state (not ideal for independent media). Independent media companies existed but with no freedom of speech — these were called <strong>Press Barons</strong>.<br><br>
+      Press Barons conveyed their <strong>worldviews (agenda)</strong> through their newspapers. They usually promoted <strong>personal interests</strong> in making revenues through their worldviews.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: What are the 3 results of media concentration?</div>
+    <div class="exam-q-body">
+      1. Instead of <strong>information</strong> → the public gets <strong>infotainment</strong>.<br>
+      2. Instead of <strong>plurality of voices</strong> → we receive <strong>homogenized content</strong>.<br>
+      3. Instead of <strong>investigating issues</strong> → the media merely waters them down to entertain us.
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-q-head">Q: Define TNC and name the top 3 media moguls.</div>
+    <div class="exam-q-body">
+      <strong>TNC (Transnational Corporation):</strong> An enterprise involved with international production of goods or services, foreign investments, or income and asset management in more than one country. Example: Al Jazeera.<br><br>
+      <strong>Top 3 Media Moguls:</strong> AOL/Time Warner, Walt Disney, and News Corp.
+    </div>
+  </div>
+
+  <!-- Key Terms -->
+  <div class="section-title">All Key Terms — Know These by Heart</div>
+  <div style="margin-top:8px; line-height:2.2;">
+    <span class="tag tag-blue">De-regulation</span>
+    <span class="tag tag-purple">Reithian Principle</span>
+    <span class="tag tag-green">PSB</span>
+    <span class="tag tag-amber">Rip and Read</span>
+    <span class="tag tag-blue">Public Trustee</span>
+    <span class="tag tag-red">Duopoly</span>
+    <span class="tag tag-green">Media Concentration</span>
+    <span class="tag tag-purple">Quantitative Measurement</span>
+    <span class="tag tag-amber">Qualitative Measurement</span>
+    <span class="tag tag-blue">People Meter (1988)</span>
+    <span class="tag tag-red">A.C. Nielsen / Audiometer</span>
+    <span class="tag tag-green">O&amp;O (Owned &amp; Operated)</span>
+    <span class="tag tag-purple">Member Affiliate</span>
+    <span class="tag tag-amber">Independent Station</span>
+    <span class="tag tag-blue">VHF (30–300 MHz)</span>
+    <span class="tag tag-red">UHF (300 MHz–3 GHz)</span>
+    <span class="tag tag-green">Home / Metro / DMA Markets</span>
+    <span class="tag tag-purple">Output Branding</span>
+    <span class="tag tag-amber">Trail Material</span>
+    <span class="tag tag-blue">Skeleton Schedule</span>
+    <span class="tag tag-red">Creators vs Transformers</span>
+    <span class="tag tag-green">Hands-on vs Hands-off Leadership</span>
+    <span class="tag tag-purple">TNC</span>
+    <span class="tag tag-amber">Press Barons</span>
+    <span class="tag tag-blue">Infotainment</span>
+    <span class="tag tag-red">Homogenized Content</span>
+    <span class="tag tag-green">AOL/Time Warner · Walt Disney · News Corp</span>
+    <span class="tag tag-purple">Channel Identity</span>
+    <span class="tag tag-amber">Channel Expansion</span>
+  </div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
